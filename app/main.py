@@ -138,6 +138,49 @@ def list_items() -> list[dict[str, Any]]:
     with _STATE_LOCK:
         return _read_items()
 
+import urllib.request
+
+OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
+MODEL = os.environ.get("MODEL", "llama3.2:1b")
+SYSTEM_PROMPT = os.environ.get(
+    "SYSTEM_PROMPT",
+    "Sos el asistente de atención al cliente de Arias Store. "
+    "Respondé en español rioplatense, breve y amable. "
+    "Si no tenés la información, decí que vas a consultar con el equipo. "
+    "No inventes precios, stock ni plazos.",
+)
+
+
+class Pregunta(BaseModel):
+    pregunta: str
+
+
+@app.post("/ask")
+def ask(p: Pregunta) -> dict[str, Any]:
+    start = time.time()
+    payload = json.dumps(
+        {
+            "model": MODEL,
+            "system": SYSTEM_PROMPT,
+            "prompt": p.pregunta,
+            "stream": False,
+        }
+    ).encode()
+    req = urllib.request.Request(
+        f"{OLLAMA_URL}/api/generate",
+        data=payload,
+        headers={"Content-Type": "application/json"},
+    )
+    with urllib.request.urlopen(req, timeout=120) as r:
+        data = json.loads(r.read())
+    latencia = time.time() - start
+    REQUEST_LATENCY.labels(path="/ask").observe(latencia)
+    return {
+        "respuesta": data.get("response", ""),
+        "modelo": MODEL,
+        "latencia_s": round(latencia, 2),
+    }
+
 
 if __name__ == "__main__":
     import uvicorn
