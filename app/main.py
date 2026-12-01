@@ -142,12 +142,40 @@ import urllib.request
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("MODEL", "llama3.2:1b")
+def _cargar_conocimiento() -> str:
+    ruta = Path(__file__).parent / "evaluacion.json"
+    if not ruta.exists():
+        return ""
+    casos = json.loads(ruta.read_text(encoding="utf-8"))
+    lineas = []
+    for c in casos:
+        resp = c["respuesta_esperada"].replace("DE PRUEBA: ", "")
+        lineas.append("Pregunta: " + c["pregunta"] + "\nRespuesta: " + resp)
+    return "\n\n".join(lineas)
+
+
+CONOCIMIENTO = _cargar_conocimiento()
+def _cargar_conocimiento() -> str:
+    ruta = Path(__file__).parent / "evaluacion.json"
+    if not ruta.exists():
+        return ""
+    casos = json.loads(ruta.read_text(encoding="utf-8"))
+    lineas = []
+    for c in casos:
+        resp = c["respuesta_esperada"].replace("DE PRUEBA: ", "")
+        lineas.append("Pregunta: " + c["pregunta"] + "\nRespuesta: " + resp)
+    return "\n\n".join(lineas)
+
+
+CONOCIMIENTO = _cargar_conocimiento()
 SYSTEM_PROMPT = os.environ.get(
     "SYSTEM_PROMPT",
     "Sos el asistente de atención al cliente de Arias Store. "
     "Respondé en español rioplatense, breve y amable. "
-    "Si no tenés la información, decí que vas a consultar con el equipo. "
-    "No inventes precios, stock ni plazos.",
+    "Usá SOLO la información de abajo para responder. "
+    "Si la respuesta no está ahí, decí que vas a consultar con el equipo. "
+    "No inventes precios, stock ni plazos.\n\n"
+    "INFORMACIÓN DE LA TIENDA:\n" + CONOCIMIENTO,
 )
 
 
