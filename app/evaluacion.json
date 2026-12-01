@@ -1,0 +1,12 @@
+[
+  {"id": 1, "pregunta": "¿Qué talles tienen disponibles?", "respuesta_esperada": "DE PRUEBA: Tenemos talles del S al XL. Consultá la tabla de talles de cada modelo en la tienda."},
+  {"id": 2, "pregunta": "¿Cómo sé qué talle me queda bien?", "respuesta_esperada": "DE PRUEBA: Cada producto tiene una guía de talles con medidas. Si dudás, escribinos y te ayudamos."},
+  {"id": 3, "pregunta": "¿De qué tela está hecho este modelo?", "respuesta_esperada": "DE PRUEBA: La mayoría es de algodón con elastano. El detalle figura en la descripción de cada producto."},
+  {"id": 4, "pregunta": "¿Cómo tengo que lavar la prenda?", "respuesta_esperada": "DE PRUEBA: Lavar a mano o en ciclo suave con agua fría, sin lavandina, y secar a la sombra."},
+  {"id": 5, "pregunta": "¿Hacen cambios si no me queda?", "respuesta_esperada": "DE PRUEBA: Sí, se puede cambiar por otro talle dentro de los 30 días, con la prenda sin uso y con etiqueta."},
+  {"id": 6, "pregunta": "¿Cuánto tarda en llegar mi pedido?", "respuesta_esperada": "DE PRUEBA: Entre 3 y 7 días hábiles, según tu zona."},
+  {"id": 7, "pregunta": "¿Hacen envíos a todo el país?", "respuesta_esperada": "DE PRUEBA: Sí, enviamos a todo el país por correo."},
+  {"id": 8, "pregunta": "¿Qué diferencia hay entre las líneas de la tienda?", "respuesta_esperada": "DE PRUEBA: Cada línea tiene un estilo y un tipo de prenda distinto. Mirá la descripción de cada una en la tienda."},
+  {"id": 9, "pregunta": "¿Cuáles son los medios de pago?", "respuesta_esperada": "DE PRUEBA: Tarjetas de crédito y débito, transferencia y otros medios de la tienda."},
+  {"id": 10, "pregunta": "¿Tienen este modelo en otro color?", "respuesta_esperada": "DE PRUEBA: Los colores disponibles figuran en cada producto. Si no ves el que buscás, consultanos."}
+]
