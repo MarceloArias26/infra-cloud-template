@@ -6,7 +6,7 @@ WORKDIR /app
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
-COPY main.py .
+COPY main.py evaluacion.json ./
 
 # /data is where the persistent disk / PVC gets mounted in every class.
 # No VOLUME instruction on purpose: it would leave an anonymous volume
