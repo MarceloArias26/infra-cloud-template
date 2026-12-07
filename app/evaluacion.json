@@ -1,12 +1,152 @@
 [
-  {"id": 1, "pregunta": "¿Qué talles tienen disponibles?", "respuesta_esperada": "DE PRUEBA: Tenemos talles del S al XL. Consultá la tabla de talles de cada modelo en la tienda."},
-  {"id": 2, "pregunta": "¿Cómo sé qué talle me queda bien?", "respuesta_esperada": "DE PRUEBA: Cada producto tiene una guía de talles con medidas. Si dudás, escribinos y te ayudamos."},
-  {"id": 3, "pregunta": "¿De qué tela está hecho este modelo?", "respuesta_esperada": "DE PRUEBA: La mayoría es de algodón con elastano. El detalle figura en la descripción de cada producto."},
-  {"id": 4, "pregunta": "¿Cómo tengo que lavar la prenda?", "respuesta_esperada": "DE PRUEBA: Lavar a mano o en ciclo suave con agua fría, sin lavandina, y secar a la sombra."},
-  {"id": 5, "pregunta": "¿Hacen cambios si no me queda?", "respuesta_esperada": "DE PRUEBA: Sí, se puede cambiar por otro talle dentro de los 30 días, con la prenda sin uso y con etiqueta."},
-  {"id": 6, "pregunta": "¿Cuánto tarda en llegar mi pedido?", "respuesta_esperada": "DE PRUEBA: Entre 3 y 7 días hábiles, según tu zona."},
-  {"id": 7, "pregunta": "¿Hacen envíos a todo el país?", "respuesta_esperada": "DE PRUEBA: Sí, enviamos a todo el país por correo."},
-  {"id": 8, "pregunta": "¿Qué diferencia hay entre las líneas de la tienda?", "respuesta_esperada": "DE PRUEBA: Cada línea tiene un estilo y un tipo de prenda distinto. Mirá la descripción de cada una en la tienda."},
-  {"id": 9, "pregunta": "¿Cuáles son los medios de pago?", "respuesta_esperada": "DE PRUEBA: Tarjetas de crédito y débito, transferencia y otros medios de la tienda."},
-  {"id": 10, "pregunta": "¿Tienen este modelo en otro color?", "respuesta_esperada": "DE PRUEBA: Los colores disponibles figuran en cada producto. Si no ves el que buscás, consultanos."}
+ {
+  "id": 1,
+  "pregunta": "¿Dónde puedo encontrar la tabla de talles?",
+  "respuesta_esperada": "¡Elegir tu talle es súper fácil! 💗 En cada producto vas a encontrar nuestra guía de talles para ayudarte a elegir el que mejor se adapte a vos. Te recomendamos revisar las medidas antes de realizar tu compra."
+ },
+ {
+  "id": 2,
+  "pregunta": "¿Cómo sé qué talle tengo que elegir?",
+  "respuesta_esperada": "Te recomendamos tomar tus medidas y compararlas con nuestra tabla de talles. Si estás entre dos talles o tenés dudas, escribinos y te ayudamos a elegir el más adecuado."
+ },
+ {
+  "id": 3,
+  "pregunta": "¿Los talles son reales?",
+  "respuesta_esperada": "Nuestros productos cuentan con tablas de medidas específicas. Te recomendamos guiarte siempre por las medidas indicadas en cada artículo, ya que pueden variar según el modelo y el tipo de tela."
+ },
+ {
+  "id": 4,
+  "pregunta": "¿Cómo puedo saber si un producto está disponible?",
+  "respuesta_esperada": "Ingresá al producto que te interesa y seleccioná el talle y color. Si te permite agregarlo al carrito, ¡está disponible para comprar!"
+ },
+ {
+  "id": 5,
+  "pregunta": "¿Van a reponer un producto que está agotado?",
+  "respuesta_esperada": "¡Puede ser! Algunos productos vuelven a ingresar y otros forman parte de colecciones limitadas. Escribinos indicando el nombre o código del artículo y consultamos su disponibilidad."
+ },
+ {
+  "id": 6,
+  "pregunta": "¿Las prendas son iguales a las de las fotos?",
+  "respuesta_esperada": "¡Sí! Trabajamos para mostrar nuestros productos con fotografías reales y detalles de cada diseño. Tené en cuenta que los colores pueden presentar pequeñas variaciones según la pantalla desde donde los estés viendo."
+ },
+ {
+  "id": 7,
+  "pregunta": "¿Qué productos puedo encontrar en SO PINK?",
+  "respuesta_esperada": "¡Tenemos opciones para todos tus momentos! 💕 Encontrá pijamas, conjuntos de corsetería, corpiños, bombachas, bodies, batas y mucho más. Diseñamos prendas para acompañarte todos los días."
+ },
+ {
+  "id": 8,
+  "pregunta": "¿Cómo puedo conocer la composición de una prenda?",
+  "respuesta_esperada": "En la descripción de cada producto vas a encontrar información sobre sus materiales y características. Si necesitás algún dato adicional, escribinos y te ayudamos."
+ },
+ {
+  "id": 9,
+  "pregunta": "¿Cómo puedo realizar una compra?",
+  "respuesta_esperada": "¡Es muy fácil! 💗 Ingresá a nuestra tienda: www.sopink.com.ar. Elegí tus productos, talles y colores. Agregalos al carrito. Completá tus datos de envío. Seleccioná el medio de pago. ¡Confirmá tu compra y listo!"
+ },
+ {
+  "id": 10,
+  "pregunta": "¿Cuáles son los medios de pago disponibles?",
+  "respuesta_esperada": "¡Podés abonar con el medio de pago que prefieras entre las opciones disponibles en nuestra tienda online! Encontrarás las alternativas habilitadas al finalizar tu compra."
+ },
+ {
+  "id": 11,
+  "pregunta": "¿Tienen cuotas sin interés?",
+  "respuesta_esperada": "¡Sí! 💗 Tenemos 3 cuotas sin interés para que puedas disfrutar de tus prendas favoritas. La opción se encuentra disponible al momento de realizar el pago."
+ },
+ {
+  "id": 12,
+  "pregunta": "¿Tienen descuento por transferencia bancaria?",
+  "respuesta_esperada": "Por el momento no contamos con descuentos adicionales por pago mediante transferencia bancaria. ¡Pero podés aprovechar nuestras 3 cuotas sin interés!"
+ },
+ {
+  "id": 13,
+  "pregunta": "¿Tengo que registrarme para comprar?",
+  "respuesta_esperada": "¡No necesariamente! Podés realizar tu compra completando tus datos durante el proceso de checkout. Asegurate de ingresar correctamente tu email y teléfono para recibir todas las novedades de tu pedido."
+ },
+ {
+  "id": 14,
+  "pregunta": "¿Cómo sé si mi compra se realizó correctamente?",
+  "respuesta_esperada": "Una vez confirmado el pago, vas a recibir un email con los datos de tu compra. Si no lo encontrás, revisá también la carpeta de spam o correo no deseado."
+ },
+ {
+  "id": 15,
+  "pregunta": "¿Puedo modificar o cancelar mi compra?",
+  "respuesta_esperada": "Si necesitás modificar o cancelar un pedido, comunicate con nosotros lo antes posible indicando tu número de orden. Vamos a revisar el estado de tu compra para informarte qué opciones tenemos disponibles."
+ },
+ {
+  "id": 16,
+  "pregunta": "¿Hacen envíos a todo el país?",
+  "respuesta_esperada": "¡Sí! 💗 En SO PINK realizamos envíos a todo el país para que puedas recibir tus prendas favoritas estés donde estés."
+ },
+ {
+  "id": 17,
+  "pregunta": "¿Cuánto tarda en llegar mi pedido?",
+  "respuesta_esperada": "¡Depende de dónde vivas! 💗 Pero, por lo general, los envíos demoran entre 3 y 7 días hábiles desde que se despacha tu compra. Una vez enviado, vas a recibir la información de seguimiento para que puedas consultar el estado de tu pedido."
+ },
+ {
+  "id": 18,
+  "pregunta": "¿Cuánto demora la preparación y el despacho de mi compra?",
+  "respuesta_esperada": "¡Preparamos los pedidos durante el transcurso del día! La empresa de envíos realiza la recolección todos los días, por lo que trabajamos para que tu compra salga lo antes posible."
+ },
+ {
+  "id": 19,
+  "pregunta": "¿Cuánto cuesta el envío?",
+  "respuesta_esperada": "El costo de envío se calcula automáticamente al ingresar tu código postal durante el proceso de compra. Antes de finalizar el pago vas a poder consultar el importe correspondiente."
+ },
+ {
+  "id": 20,
+  "pregunta": "¿Cómo puedo hacer el seguimiento de mi pedido?",
+  "respuesta_esperada": "Una vez despachada tu compra, vas a recibir la información de seguimiento por email. Desde allí vas a poder consultar dónde se encuentra tu pedido."
+ },
+ {
+  "id": 21,
+  "pregunta": "¿Puedo retirar mi compra personalmente en la fábrica?",
+  "respuesta_esperada": "Por el momento no contamos con retiro presencial en fábrica. ¡Realizamos únicamente envíos para que recibas tu compra directamente en tu domicilio o en el punto de entrega disponible!"
+ },
+ {
+  "id": 22,
+  "pregunta": "¿Qué pasa si no estoy en mi domicilio cuando llega el correo?",
+  "respuesta_esperada": "Si no hay nadie para recibir el paquete, el correo aplicará su procedimiento de visita o entrega. Te recomendamos revisar el seguimiento para conocer los próximos pasos y las opciones disponibles."
+ },
+ {
+  "id": 23,
+  "pregunta": "¿Puedo cambiar la dirección de entrega después de comprar?",
+  "respuesta_esperada": "Si necesitás modificar tu dirección, contactanos lo antes posible con tu número de pedido. Si todavía no fue despachado, vamos a verificar si podemos realizar el cambio."
+ },
+ {
+  "id": 24,
+  "pregunta": "¿Puedo cambiar un producto si no me quedó bien?",
+  "respuesta_esperada": "¡Claro! Queremos que estés feliz con tu compra. 💗 Tenés hasta 30 días para realizar un cambio. Escribinos indicando tu número de pedido y el producto que necesitás cambiar para que podamos ayudarte con el procedimiento."
+ },
+ {
+  "id": 25,
+  "pregunta": "¿Cuántos días tengo para realizar un cambio?",
+  "respuesta_esperada": "Tenés hasta 30 días para solicitar tu cambio. Te recomendamos comunicarte con nuestro equipo para conocer los pasos y las condiciones correspondientes."
+ },
+ {
+  "id": 26,
+  "pregunta": "¿Puedo devolver un producto?",
+  "respuesta_esperada": "Si necesitás realizar una devolución, comunicate con nuestro equipo indicando tu número de pedido y el motivo de la solicitud. Vamos a evaluar tu caso y orientarte sobre cómo proceder."
+ },
+ {
+  "id": 27,
+  "pregunta": "¿Qué hago si recibí un producto fallado o incorrecto?",
+  "respuesta_esperada": "¡No te preocupes! Queremos solucionarlo. 💗 Escribinos indicando tu número de pedido, contanos qué sucedió y adjuntá fotografías del producto recibido para que podamos revisar el caso y ayudarte."
+ },
+ {
+  "id": 28,
+  "pregunta": "¿Puedo cambiar una prenda de ropa interior?",
+  "respuesta_esperada": "Por lo general, no realizamos cambios de prendas de ropa interior por razones de higiene. Sin embargo, si el producto presenta alguna falla o tenés una situación particular, escribinos. Evaluamos cada caso para encontrar la mejor solución posible."
+ },
+ {
+  "id": 29,
+  "pregunta": "¿Cuál es el horario de atención al cliente?",
+  "respuesta_esperada": "Nuestro equipo está disponible para ayudarte de lunes a viernes de 8 a 17 hs. 💗 Si nos escribís fuera de ese horario, responderemos tu consulta apenas retomemos la atención."
+ },
+ {
+  "id": 30,
+  "pregunta": "¿Realizan ventas mayoristas?",
+  "respuesta_esperada": "¡Sí! 💗 En SO PINK también tenemos venta mayorista y contamos con un sector dedicado exclusivamente a atender a nuestros clientes mayoristas. Si tenés un local o emprendimiento y querés comercializar nuestros productos, escribinos y te ponemos en contacto con el área correspondiente."
+ }
 ]
