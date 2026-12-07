@@ -143,41 +143,57 @@ import urllib.request
 
 OLLAMA_URL = os.environ.get("OLLAMA_URL", "http://127.0.0.1:11434")
 MODEL = os.environ.get("MODEL", "llama3.2:1b")
-def _cargar_conocimiento() -> str:
+def _cargar_casos() -> list[dict[str, str]]:
     ruta = Path(__file__).parent / "evaluacion.json"
     if not ruta.exists():
-        return ""
+        return []
     casos = json.loads(ruta.read_text(encoding="utf-8"))
-    lineas = []
-    for c in casos:
-        resp = c["respuesta_esperada"].replace("DE PRUEBA: ", "")
-        lineas.append("Pregunta: " + c["pregunta"] + "\nRespuesta: " + resp)
-    return "\n\n".join(lineas)
+    return [
+        {
+            "pregunta": c["pregunta"],
+            "respuesta": c["respuesta_esperada"].replace("DE PRUEBA: ", ""),
+        }
+        for c in casos
+    ]
 
 
-CONOCIMIENTO = _cargar_conocimiento()
-def _cargar_conocimiento() -> str:
-    ruta = Path(__file__).parent / "evaluacion.json"
-    if not ruta.exists():
-        return ""
-    casos = json.loads(ruta.read_text(encoding="utf-8"))
-    lineas = []
-    for c in casos:
-        resp = c["respuesta_esperada"].replace("DE PRUEBA: ", "")
-        lineas.append("Pregunta: " + c["pregunta"] + "\nRespuesta: " + resp)
-    return "\n\n".join(lineas)
+CASOS = _cargar_casos()
+_STOP = {
+    "de", "la", "el", "los", "las", "un", "una", "y", "o", "en", "a", "que",
+    "mi", "me", "se", "es", "por", "para", "con", "al", "del", "lo", "su",
+    "puedo", "hay", "tienen", "hacen", "como", "cómo", "qué", "cuánto", "cuál",
+}
 
 
-CONOCIMIENTO = _cargar_conocimiento()
-SYSTEM_PROMPT = os.environ.get(
-    "SYSTEM_PROMPT",
-    "Sos el asistente de atención al cliente de Arias Store. "
-    "Respondé en español rioplatense, breve y amable. "
-    "Usá SOLO la información de abajo para responder. "
-    "Si la respuesta no está ahí, decí que vas a consultar con el equipo. "
-    "No inventes precios, stock ni plazos.\n\n"
-    "INFORMACIÓN DE LA TIENDA:\n" + CONOCIMIENTO,
-)
+def _palabras(texto: str) -> set[str]:
+    limpio = "".join(ch.lower() if ch.isalnum() else " " for ch in texto)
+    return {w for w in limpio.split() if w not in _STOP and len(w) > 2}
+
+
+def _mas_parecidos(pregunta: str, n: int = 3) -> list[dict[str, str]]:
+    q = _palabras(pregunta)
+    puntuados = sorted(
+        CASOS,
+        key=lambda c: len(q & _palabras(c["pregunta"] + " " + c["respuesta"])),
+        reverse=True,
+    )
+    return puntuados[:n]
+
+
+def _system_prompt(pregunta: str) -> str:
+    base = os.environ.get(
+        "SYSTEM_PROMPT",
+        "Sos el asistente de atención al cliente de SO PINK (Sopink). "
+        "Respondé en español rioplatense, breve y amable. "
+        "Usá SOLO la información de abajo para responder. "
+        "Si la respuesta no está ahí, decí que vas a consultar con el equipo. "
+        "No inventes precios, stock ni plazos.",
+    )
+    info = "\n\n".join(
+        "Pregunta: " + c["pregunta"] + "\nRespuesta: " + c["respuesta"]
+        for c in _mas_parecidos(pregunta)
+    )
+    return base + "\n\nINFORMACIÓN DE LA TIENDA:\n" + info
 
 
 class Pregunta(BaseModel):
@@ -189,7 +205,7 @@ def ask_base(p: Pregunta) -> dict[str, Any]:
     payload = json.dumps(
         {
             "model": MODEL,
-            "system": SYSTEM_PROMPT,
+            "system": _system_prompt(p.pregunta),
             "prompt": p.pregunta,
             "stream": False,
         }
